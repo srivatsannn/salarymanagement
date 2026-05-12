@@ -61,12 +61,16 @@ public class InsightsService {
     }
 
     public GlobalSalaryStats getGlobalSalaryStats() {
-        Object[] row = employeeRepository.getGlobalSalaryStats();
+        List<Object[]> results = employeeRepository.getGlobalSalaryStats();
+        if (results.isEmpty()) {
+            return new GlobalSalaryStats(0, 0, 0, 0);
+        }
+        Object[] row = results.getFirst();
         return new GlobalSalaryStats(
-                (Double) row[0],
-                (Double) row[1],
-                Math.round((Double) row[2] * 100.0) / 100.0,
-                (Long) row[3]
+                ((Number) row[0]).doubleValue(),
+                ((Number) row[1]).doubleValue(),
+                Math.round(((Number) row[2]).doubleValue() * 100.0) / 100.0,
+                ((Number) row[3]).longValue()
         );
     }
 }

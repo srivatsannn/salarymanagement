@@ -44,5 +44,5 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
     List<Object[]> getDepartmentStats();
 
     @Query("SELECT MIN(e.salary), MAX(e.salary), AVG(e.salary), COUNT(e) FROM Employee e")
-    Object[] getGlobalSalaryStats();
+    List<Object[]> getGlobalSalaryStats();
 }

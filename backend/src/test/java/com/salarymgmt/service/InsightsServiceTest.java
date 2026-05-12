@@ -32,7 +32,7 @@ class InsightsServiceTest {
     @Test
     void shouldReturnGlobalStats() {
         given(employeeRepository.getGlobalSalaryStats())
-                .willReturn(new Object[]{30000.0, 200000.0, 85000.0, 100L});
+                .willReturn(List.<Object[]>of(new Object[]{30000.0, 200000.0, 85000.0, 100L}));
 
         GlobalSalaryStats stats = insightsService.getGlobalSalaryStats();
 
